@@ -779,18 +779,18 @@ function formArticulo(p,modo){const nuevo=!p;modo=nuevo?(modo||'lista'):null;con
    <label class="f full">Descripción<input id="aDesc" value="${esc(p?.descripcion||'')}" placeholder="Ej: Pastillas de freno delanteras Pulsar 180" required></label>
    <label class="f">Unidad de medida<select id="aUni" class="sel">${uds.map(u=>`<option ${(p?.unidad||'Unidad')===u?'selected':''}>${esc(u)}</option>`).join('')}</select></label>
    ${ing?'<label class="f">Cantidad que llegó<input id="aCant" inputmode="numeric" required></label><label class="f">N° de factura del proveedor<input id="aFac" placeholder="Opcional"></label>':''}
-   <label class="f">Precio costo<span class="money"><i>US$</i><input id="aCosto" inputmode="decimal" value="${esc(usdDe(p,'costo'))}" required></span><span class="conv" id="cvCosto"></span></label>
-   <label class="f">Precio consumidor final<span class="money"><i>US$</i><input id="aPrecio" inputmode="decimal" value="${esc(usdDe(p,'precio'))}" required></span><span class="conv" id="cvPrecio"></span></label>
-   <label class="f">Precio mayorista<span class="money"><i>US$</i><input id="aMayor" inputmode="decimal" value="${esc(usdDe(p,'mayor'))}" required></span><span class="conv" id="cvMayor"></span></label>
-   <p class="hint full" style="margin-top:-6px">Se convierte a córdobas con la tasa de cambio: 1 US$ = C$ ${tasa()}</p>
+   <label class="f">Precio costo<span class="money"><i>C$</i><input id="aCosto" inputmode="decimal" value="${esc(p&&p['costo']!=null?r2(cordDe(p,'costo')):'')}" required></span><span class="conv" id="cvCosto"></span></label>
+   <label class="f">Precio consumidor final<span class="money"><i>C$</i><input id="aPrecio" inputmode="decimal" value="${esc(p&&p['precio']!=null?r2(cordDe(p,'precio')):'')}" required></span><span class="conv" id="cvPrecio"></span></label>
+   <label class="f">Precio mayorista<span class="money"><i>C$</i><input id="aMayor" inputmode="decimal" value="${esc(p&&p['mayor']!=null?r2(cordDe(p,'mayor')):'')}" required></span><span class="conv" id="cvMayor"></span></label>
+   <p class="hint full" style="margin-top:-6px">Escribí los precios en <b>córdobas</b>. Abajo de cada uno te sale cuánto es en dólares (1 US$ = C$ ${tasa()}); eso es solo para vos, no sale en la factura.</p>
    ${ing?'<label class="f full">Comentario: ¿a qué se debe el ingreso?<textarea id="aCom" rows="2" placeholder="Ej.: Compra a proveedor, devolución de cliente…" required></textarea></label>':''}
    <p class="hint full" id="aGan"></p><p class="err full" id="aErr" hidden></p>
    <div class="acts full"><button type="button" class="btn" data-close>Cancelar</button><button class="btn pri" type="submit">${ing?'Registrar ingreso':nuevo?'Guardar artículo':'Guardar cambios'}</button></div></form>`;
  const montar=m=>{const pan=m.querySelector('.panel');
   const gan=()=>{const g=$('#aGan');if(!g)return;const c=num($('#aCosto').value),pr=num($('#aPrecio').value),my=num($('#aMayor').value);
-   $('#cvCosto').textContent=isNaN(c)?'':'= '+fmt(aCord(c));$('#cvPrecio').textContent=isNaN(pr)?'':'= '+fmt(aCord(pr));$('#cvMayor').textContent=isNaN(my)?'':'= '+fmt(aCord(my));
+   const u=x=>isNaN(x)?'':'≈ '+fmtUsd(x/tasa());$('#cvCosto').textContent=u(c);$('#cvPrecio').textContent=u(pr);$('#cvMayor').textContent=u(my);
    if(isNaN(c)||isNaN(pr)){g.textContent='';return}
-   const d=aCord(pr)-aCord(c),dm=isNaN(my)?null:aCord(my)-aCord(c);g.innerHTML=d<0||(dm!=null&&dm<0)?'<span style="color:var(--bad)">El costo es mayor que uno de los precios</span>':'Ganancia por unidad: <b>'+fmt(d)+'</b> consumidor final'+(dm!=null?' · <b>'+fmt(dm)+'</b> mayorista':'')};
+   const d=r2(pr-c),dm=isNaN(my)?null:r2(my-c);g.innerHTML=d<0||(dm!=null&&dm<0)?'<span style="color:var(--bad)">El costo es mayor que uno de los precios</span>':'Ganancia por unidad: <b>'+fmt(d)+'</b> consumidor final'+(dm!=null?' · <b>'+fmt(dm)+'</b> mayorista':'')};
   pan.oninput=e=>{if(['aCosto','aPrecio','aMayor'].includes(e.target.id))gan()};gan();
   pan.onclick=e=>{if(e.target.closest('[data-asigbarra]')){$('#aBarra').value=sigBarra();$('#aProv')?.focus()}};
   pan.querySelector('#af').onsubmit=ev=>{ev.preventDefault();guardar(ev.target.querySelector('[type=submit]'))};
@@ -801,7 +801,7 @@ function formArticulo(p,modo){const nuevo=!p;modo=nuevo?(modo||'lista'):null;con
   if(!g('aDesc'))return f('Escribí la descripción.');
   if(isNaN(cant)||cant<0||!Number.isInteger(cant)||(ing&&cant<1))return f('Escribí la cantidad que llegó (número entero mayor que 0).');
   if(isNaN(costo)||costo<0)return f('Escribí el precio costo.');if(isNaN(precio)||precio<0)return f('Escribí el precio consumidor final.');if(isNaN(mayor)||mayor<0)return f('Escribí el precio mayorista.');
-  const d={tipo,cantidad:cant,costo:aCord(costo),precio:aCord(precio),mayor:aCord(mayor),costoUsd:costo,precioUsd:precio,mayorUsd:mayor,tasaIngreso:tasa(),descripcion:g('aDesc'),marca:g('aMarca'),unidad:g('aUni')||'Unidad',proveedorId:'',proveedor:'',...provDe($('#aProv')),actualizado:Date.now(),porUsuario:yo().usuario};
+  const d={tipo,cantidad:cant,costo:r2(costo),precio:r2(precio),mayor:r2(mayor),costoUsd:null,precioUsd:null,mayorUsd:null,tasaIngreso:tasa(),descripcion:g('aDesc'),marca:g('aMarca'),unidad:g('aUni')||'Unidad',proveedorId:'',proveedor:'',...provDe($('#aProv')),actualizado:Date.now(),porUsuario:yo().usuario};
   const cod=nuevo?g('aBarra').replace(/\s/g,''):p.codigo;
   const avisoDup=x=>x.codigo+' · '+nombreProd(x)+'. '+(ing?'Cerrá esta ventana y buscalo abajo para sumarle la cantidad.':'Editalo en vez de crear otro.');
   if(nuevo&&cod){const x=prods().find(x=>normal(x.codigo)===normal(cod)||normal(x.barra)===normal(cod));if(x)return f('Ese código de barra ya lo tiene '+avisoDup(x))}
