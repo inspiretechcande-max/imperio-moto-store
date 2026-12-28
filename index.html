@@ -35,6 +35,16 @@ svg{width:22px;height:22px;flex:none}
 .btn[disabled]{opacity:.6}
 /* login */
 .login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login.lx{position:relative;min-height:100vh;display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--bg)}
+.lx .lwm{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(120vh,96vw);aspect-ratio:1;object-fit:contain;border-radius:50%;filter:grayscale(1);opacity:.09;pointer-events:none;user-select:none}
+.login.lx form{position:relative;margin:auto;background:color-mix(in srgb,var(--card) 88%,transparent)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.login.lx .lh{text-align:center;font-size:30px;margin:0 0 4px;color:var(--ink)}
+.lfoot{position:relative;display:flex;align-items:center;gap:34px;padding:22px 5vw;background:var(--card);border-top:1px solid var(--line)}
+.lfl{display:grid;justify-items:center;gap:8px;text-align:center;flex:none;max-width:200px}.lfl img{width:100px;height:100px;object-fit:contain;border-radius:50%}.lfl span{font-weight:700;font-size:13.5px;line-height:1.3}
+.lfg{display:flex;gap:18px 28px;flex:1}.lfg .lfi{flex:1 1 0;min-width:0}@media(max-width:1100px){.lfg{flex-wrap:wrap}.lfg .lfi{flex:1 1 40%}}
+.lfi{display:flex;gap:12px;align-items:flex-start;max-width:330px}.lfi small{display:block;color:var(--mut);font-size:13.5px}.lfi b{display:block;font-weight:600;font-size:16.5px;line-height:1.35}
+.lfic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--mut) 12%,transparent)}.lfic svg{width:22px;height:22px}
+@media(max-width:700px){.login.lx form{margin:28px 16px 24px;width:auto}.lfoot{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}.lfl{align-self:center;max-width:none}.lfl img{width:78px;height:78px}.lfg{display:grid;gap:14px}}
 .login form{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:grid;gap:16px;box-shadow:0 20px 50px -30px #1a2a5a55}
 .mark{width:58px;height:58px;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;margin:0 auto}
 .mark svg{width:30px;height:30px}
@@ -410,6 +420,21 @@ span.sucpill{cursor:default}
 .fplan{margin-top:18px}.fplan>small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut,#64748b);font-weight:700;margin-bottom:8px}.fpg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.fpg>div{flex:1;padding:10px 14px;border-right:1px solid var(--line);min-width:0}.fpg>div:last-child{border-right:0}.fpg span{display:block;font-size:12px;opacity:.7}.fpg b{font-size:17px}.fpg .cm{background:color-mix(in srgb,var(--acc) 9%,transparent)}.fpg .cm b{font-size:21px;color:var(--acc)}.fplan p{margin:6px 0 0;font-size:12px;opacity:.6}@media(max-width:600px){.fpg{flex-wrap:wrap}.fpg>div{flex:1 1 45%;border-bottom:1px solid var(--line)}}
 .provq{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;display:grid;gap:8px}.provqr{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.provqr input{flex:1;min-width:150px}
 .fone{display:grid;gap:16px;max-width:980px}
+.fc{display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 230px)}
+.fsteps{display:flex;justify-content:center;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--mut)}.fsteps span{display:flex;align-items:center;gap:8px}.fsteps i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--line);color:var(--mut)}.fsteps .ln{width:60px;height:2px;background:var(--line)}
+.fc .st1{color:var(--ink)}.fc .st1 i{background:var(--acc);color:#fff}.fc.p2 .st1{color:var(--mut)}.fc.p2 .st1 i{background:var(--ok,#16a34a);color:#fff}.fc.p2 .st2{color:var(--ink)}.fc.p2 .st2 i{background:var(--acc);color:#fff}
+.fc1{display:grid;gap:12px;flex:1;align-content:start}.fc1 .sbig{height:60px;font-size:18px;border:2px solid var(--line)}.fc1 .sbig:focus-within,.fc1 .sbig:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 15%,transparent)}
+.fcrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fcrow .sp{flex:1}.fcrow .tpbox{margin:0;padding:0;border:0;background:none}.fcrow .tpbox>span,.fcrow .tpbox>small{display:none}
+.clibtn{border:1.5px solid var(--acc);color:var(--acc);background:var(--card);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer}.clibtn b{font-weight:800}
+.fcrow .clisel{padding:8px 12px;border-radius:14px;gap:10px;border:1.5px solid var(--acc)}.fcrow .clisel .av{width:34px;height:34px;font-size:14px}
+.climod{position:fixed;inset:0;z-index:25;background:#0b1020aa;display:grid;place-items:center;padding:16px}.climbx{background:var(--card);border-radius:22px;width:min(560px,100%);padding:22px 24px;display:grid;gap:12px;box-shadow:0 30px 80px rgba(0,0,0,.3)}.climbx h3{margin:0;font-size:20px}
+.fc .arts{padding:0;overflow:hidden}.fc .arts table.items th,.fc .arts table.items td{padding:13px 16px}.fc .arts:has(#fTabla:empty){display:none}
+.fcbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:20px;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 -6px 24px rgba(0,0,0,.06)}
+.fct small{display:block;color:var(--mut);font-weight:600;font-size:13px}.fct b{font-size:32px;letter-spacing:-.01em}.fcu{color:var(--acc);font-weight:700}.fcbar .sp{flex:1}.fcgo{min-height:58px;padding:0 28px;font-size:18px}
+.fc2{display:none}.fc.p2 .fc1,.fc.p2 .fcbar{display:none}.fc.p2 .fc2{display:block}
+.fc2c{width:min(780px,100%);margin:0 auto;display:grid;gap:14px}.fctg{text-align:center;padding:6px 0}.fctg small{display:block;color:var(--mut);font-weight:700;font-size:13px;letter-spacing:.03em}.fctg b{display:block;font-size:54px;letter-spacing:-.02em;line-height:1.15}.fctg span{color:var(--acc);font-weight:700}
+.fc2 .cobro{position:static;padding:20px 22px}.fc2 #btnFacturar{width:100%;min-height:62px;font-size:19px;background:var(--ok,#16a34a);border-color:var(--ok,#16a34a)}.fcback{justify-self:start}
+@media(max-width:700px){.fcbar{gap:10px;padding:12px;flex-wrap:wrap}.fct b{font-size:24px}.fcgo{width:100%}.fctg b{font-size:40px}}
 .pos{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;align-items:start}
 .posl{display:grid;gap:12px;min-width:0}.posl .sbig{border:2px solid var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 12%,transparent)}
 .poschips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.poschips::-webkit-scrollbar{display:none}
@@ -614,14 +639,18 @@ function renderInicial(){
    await S.db.doc('usuarios/admin').set(rec);S.usuarios.admin=rec;abrirSesion('admin');regHist('creacion','admin','Admin');$('#app').innerHTML='';render();toast('Bienvenido, Admin')}
   catch(x){b.disabled=false;b.textContent='Crear y entrar';f('No se pudo guardar. Revisá tu internet e intentá otra vez.')}}
 }
+function pieLogin(){const c=S.config||{},ic={ruc:'<path d="M3 5h18v14H3z"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h5M14 14h4"/>',dir:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>'};
+ const it=(k,l,v)=>v?`<div class="lfi"><span class="lfic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></span><span><small>${l}</small><b>${esc(v)}</b></span></div>`:'';
+ const L=[it('ruc','RUC',c.ruc),it('dir','Dirección',c.direccion),it('tel','Celular / WhatsApp',c.telefono),it('mail','Correo',c.correo)].join('');
+ return `<footer class="lfoot"><div class="lfl"><img src="${esc(logoSrc())}" alt="Imperio Moto Store"><span>Imperio Moto Store - Accesorios y repuestos</span></div><div class="lfg">${L||`<div class="lfi"><span><small>Accesorios y repuestos</small><b>Imperio Moto Store</b></span></div>`}</div></footer>`}
 function renderLogin(){
- $('#app').innerHTML=`<div class="login"><form id="lf" autocomplete="on">
-  <img class="llogo" src="${esc(logoSrc())}" alt=""><h1 class="lh">Imperio Moto Store</h1><p class="sub">Iniciá sesión para continuar</p>${temaLogin()}
+ $('#app').innerHTML=`<div class="login lx"><img class="lwm" src="${esc(logoSrc())}" alt="" aria-hidden="true"><form id="lf" autocomplete="on">
+  <h1 class="lh">Iniciá sesión</h1>${temaLogin()}
   <label class="f">Usuario<input id="lU" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
   <label class="f">Contraseña<span class="pw"><input id="lP" type="password" autocomplete="current-password" required><button type="button" data-ver="lP">Mostrar</button></span></label>
   <p class="err" id="lErr" ${S.loginErr?'':'hidden'}>${esc(S.loginErr||'')}</p>
-  <button class="btn pri" type="submit">Entrar</button><button type="button" class="lnk" data-olvide style="justify-self:center;margin-top:4px">¿Se te olvidó la contraseña?</button><button type="button" class="btn" data-instalar hidden>📲 Instalar aplicación</button><p class="ver">Versión ${VERSION}</p></form></div>`;
- $('#lf').onsubmit=e=>{e.preventDefault();login()};pintarInstalar();setTimeout(()=>$('#lU')?.focus(),50);
+  <button class="btn pri" type="submit">Entrar</button><button type="button" class="lnk" data-olvide style="justify-self:center;margin-top:4px">¿Se te olvidó la contraseña?</button><button type="button" class="btn" data-instalar hidden>📲 Instalar aplicación</button><p class="ver">Imperio Moto Store · versión ${VERSION}</p></form>${pieLogin()}</div>`;
+ $('#lf').onsubmit=e=>{e.preventDefault();login()};scrollTo(0,0);pintarInstalar();setTimeout(()=>$('#lU')?.focus(),50);
 }
 async function login(){
  const id=idDe($('#lU').value),p=$('#lP').value,rec=S.usuarios[id],er=$('#lErr');
@@ -1087,6 +1116,7 @@ function vNegocio(){const adm=yo()?.rol==='admin';
   <label class="f full">Nombre del negocio<input id="negNom" value="${esc(S.config.nombre||'')}" placeholder="Imperio Moto Store" ${adm?'':'disabled'}></label>
   <label class="f">RUC<input id="negRuc" value="${esc(S.config.ruc||'')}" autocapitalize="characters" placeholder="J0000000000000" ${adm?'':'disabled'}></label>
   <label class="f">Teléfono<input id="negTel" value="${esc(S.config.telefono||'')}" inputmode="tel" placeholder="8888-8888" ${adm?'':'disabled'}></label>
+  <label class="f">Correo<input id="negMail" type="email" value="${esc(S.config.correo||'')}" placeholder="correo@ejemplo.com" ${adm?'':'disabled'}></label>
   <label class="f full">Dirección<textarea id="negDir" rows="2" placeholder="Dirección del negocio" ${adm?'':'disabled'}>${esc(S.config.direccion||'')}</textarea></label>
   <label class="f full">Mensaje en la factura<textarea id="negMsg" rows="2" maxlength="300" placeholder="Ej.: ¡Gracias por su compra! No se aceptan devoluciones sin factura." ${adm?'':'disabled'}>${esc(S.config.mensajeFac||'')}</textarea><small class="hint">Sale al pie de la factura, del ticket y de la cotización.</small></label>
   <div class="f full"><span>Logo</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="logoprev">${S.logo?`<img src="${esc(S.logo.data)}" alt="Logo">`:'<small style="color:var(--mut)">Sin logo</small>'}</div>
@@ -1109,7 +1139,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
  if(id==='negLogo')subirLogo(e.target.files[0])});
 document.addEventListener('keydown',e=>{if(e.target.id==='ajQ'&&e.key==='Enter'){e.preventDefault();$('#ajRes [data-pickaj]')?.click()}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='negf')return;e.preventDefault();const b=e.target.querySelector('[type=submit]');b.disabled=true;
- try{await S.db.doc('config/general').set({...S.config,nombre:$('#negNom').value.trim(),ruc:$('#negRuc').value.trim().toUpperCase(),direccion:$('#negDir').value.trim(),telefono:$('#negTel').value.trim(),mensajeFac:$('#negMsg').value.trim()});toast('Datos del negocio guardados')}catch(x){toast('No se pudo guardar. Revisá tu internet.')}b.disabled=false});
+ try{await S.db.doc('config/general').set({...S.config,nombre:$('#negNom').value.trim(),ruc:$('#negRuc').value.trim().toUpperCase(),direccion:$('#negDir').value.trim(),telefono:$('#negTel').value.trim(),correo:$('#negMail').value.trim(),mensajeFac:$('#negMsg').value.trim()});toast('Datos del negocio guardados')}catch(x){toast('No se pudo guardar. Revisá tu internet.')}b.disabled=false});
 document.addEventListener('click',e=>{
  const pk=e.target.closest('[data-pickaj]');if(pk){S.aj.sel=pk.dataset.pickaj;S.aj.tipo='';const p=S.productos.get(S.aj.sel);if(p){S.aj.q=p.codigo;$('#ajQ').value=p.codigo}pintarAjRes();pintarAjSel();return}
  const at=e.target.closest('[data-ajtipo]');if(at){const d=$('#ajDesc')?.value;S.aj.tipo=at.dataset.ajtipo;S.aj.motivo='';pintarAjSel();if(d&&$('#ajDesc'))$('#ajDesc').value=d;$('#ajCant')?.readOnly?$('#ajMot')?.focus():$('#ajCant')?.focus();return}
@@ -1198,15 +1228,19 @@ function vFacturar(){if(!puedeFacturar())return '<h2>Facturar</h2><p class="lead
  return `<div class="head"><div><h2>${sim?(F.cotId?'Editar cotización '+esc(F.cotNum||''):'Nueva cotización'):'Nueva factura'}</h2><p class="lead" style="margin-bottom:0">${sim?'<b>No factura ni descuenta inventario.</b> · ':''}Vendedor: <b>${esc(yo().usuario)}</b> · ${esc(new Date().toLocaleDateString('es-NI',{day:'2-digit',month:'short',year:'numeric'}))} · <span class="tasachip">Tasa: C$ ${tasa()} por US$ 1</span></p></div>
   <div class="hacts"><button class="btn sm" data-facnueva>${sim?'Limpiar cotización':'Limpiar factura'}</button></div></div>
 ${sim?'':'<div id="cajaAviso"></div>'}${!sim&&F.cotDe?`<div class="aviso" style="margin:0 0 14px">Facturando la cotización <b>${esc(F.cotDe.numero)}</b>: revisá precios y cliente, y cobrá.</div>`:''}${!sim&&F.tallerOT?`<div class="aviso" style="margin:0 0 14px">Facturando la reparación <b>${esc(F.tallerOT.numero)}</b>. Revisá el precio final y el costo, escogé la garantía y cobrá. Al facturar, la orden queda <b>Entregada</b>.</div>`:''}${!sim&&F.refacDe?`<div class="aviso" style="margin:0 0 14px">Refacturando la factura anulada <b>${esc(F.refacDe)}</b>: revisá los artículos, precios y cliente, y cobrá de nuevo.</div>`:''}
- <div class="pos"><div class="posl"><div id="fArtQ"></div><div class="poschips" id="posChips"></div><div class="posgrid" id="posGrid"></div></div><div class="fone posr"><div class="posh"><b>${sim?'Cotización':'Venta actual'}</b><span class="hint" id="fCount"></span></div>
-  <section class="card fsec pcli"><div id="fTipoCli"></div><div id="fCliCard"></div></section>
-  <section class="card fsec arts"><div class="tpbox" id="fTP"></div><div id="fTabla"></div><div class="posvac" id="posVac"></div><div class="fopc" id="fOpc"></div></section>
+ <div class="fc ${F.paso2?'p2':''}" id="fcWrap"><div class="fsteps"><span class="st1"><i>1</i>Artículos</span><span class="ln"></span><span class="st2"><i>2</i>${sim?'Guardar':'Cobro'}</span></div>
+ <div class="fc1"><div id="fArtQ"></div>
+  <div class="fcrow"><div class="tpbox" id="fTP"></div><span class="sp"></span><div id="fTipoCli"></div><div id="fCliCard"></div></div>
+  <section class="card fsec arts"><div id="fTabla"></div><div class="posvac" id="posVac"></div></section>
+  <div class="fopc" id="fOpc"></div>
   <section class="card fsec" id="secReg" hidden><div class="fsh"><h3>Regalías <small class="hint" style="font-weight:500">(en la factura salen a C$ 0)</small></h3></div><div id="fTablaR"></div><div id="fRegQ"></div></section>
   <section class="card fsec" id="secGar" hidden><div class="fsh"><h3>Garantía de cada artículo <small class="hint" style="font-weight:500">(si no escogés, sale sin garantía)</small></h3></div><div id="fGar"></div></section>
-  <section class="card fsec" id="secTot" hidden><div class="fsh"><h3><span class="stp">5</span>Total</h3></div><div id="fTot"></div><div id="fTot5"></div></section>
-  <section class="card fsec" id="secDesc" hidden><div class="fsh"><h3>Descuento <small class="hint" style="font-weight:500">(opcional)</small></h3></div><div id="fDesc"></div></section>
-  <section class="card fsec cobro" id="secCob" hidden><div class="fsh"><h3><span class="stp">3</span>${I.facturar} ${sim?'Cotización':'Cobro'}</h3></div><div id="fPag"></div><div id="fTot2"></div><div id="fFin"></div></section>
- </div></div>`}
+  <section class="card fsec" id="secTot" hidden><div id="fTot"></div><div id="fTot5"></div></section>
+  <section class="card fsec" id="secDesc" hidden><div class="fsh"><h3>Descuento <small class="hint" style="font-weight:500">(opcional)</small></h3></div><div id="fDesc"></div></section></div>
+ <div class="fcbar"><div class="fct"><small id="fCount">0 artículos</small><b id="fcTot">C$ 0.00</b></div><span class="fcu" id="fcUsd"></span><span class="sp"></span><button type="button" class="btn pri fcgo" data-fcgo>${sim?'Continuar a guardar':'Continuar al cobro'} →<kbd>F9</kbd></button></div>
+ <div class="fc2"><div class="fc2c"><div class="fctg"><small id="fcCli"></small><b id="fcTot2"></b><span id="fcUsd2"></span></div>
+  <section class="card fsec cobro" id="secCob" hidden><div id="fPag"></div><div id="fTot2"></div><div id="fFin"></div></section>
+  <button type="button" class="btn fcback" data-fcback>← Volver a los artículos</button></div></div></div>`}
 function postFacturar(){pintarTipoCli();pintarTP();pintarCli();pintarItems();pintarGar();pintarDesc();pintarPagos();pintarTot();setTimeout(()=>{if(innerWidth>1000)$('#fQ')?.focus()},30)}
 
 /* ---- cliente: tarjeta, búsqueda de clientes guardados y ventana para ingresar ---- */
@@ -1215,10 +1249,10 @@ function clienteFac(){const C=S.fac.cli;return {nombre:C.nombre.trim(),cedula:C.
 function pintarCli(){const B=$('#fCliCard');if(!B)return;const C=S.fac.cli;
  if(cliListo()){B.innerHTML=`<div class="clisel"><div class="av">${esc(C.nombre.trim()[0]||'?').toUpperCase()}</div><div class="cli-i"><b>${esc(C.nombre)}</b>
    <small>${[C.doc&&C[C.doc]?(C.doc==='cedula'?'Cédula ':'RUC ')+esc(C[C.doc]):'',C.telefono?'Tel. '+esc(C.telefono):'',C.conEmp&&C.empresa?esc(C.empresa):''].filter(Boolean).join(' · ')||'Sin datos'}</small></div>
-   <div class="cli-a"><button type="button" class="btn sm" data-clieditar>Editar</button><button type="button" class="x" data-cliquitar aria-label="Quitar cliente">✕</button></div></div>`;return}
- if(!S.fac.cliBus){B.innerHTML=`<button type="button" class="cfcard" data-clibus><span class="av">CF</span><span class="cli-i"><b>${modoSim()?'Sin cliente':'Consumidor final'}</b><small>Tocá para buscar o agregar cliente</small></span><span class="cfch">Cambiar</span></button>`;return}
- B.innerHTML=`<div class="cfbus"><div class="fqwrap"><input id="cliBus" class="search" style="width:100%" type="search" placeholder="Buscar cliente por nombre, cédula o teléfono…" autocomplete="off"><div id="cliBusRes" class="fqres"></div></div><div class="cfbt"><button type="button" class="btn sm pri" data-clinuevo>+ Nuevo cliente</button><button type="button" class="btn sm" data-clicf>${modoSim()?'Sin cliente':'Consumidor final'}</button></div></div>`}
-document.addEventListener('click',e=>{if(!S.fac)return;if(e.target.closest('[data-clibus]')){S.fac.cliBus=true;pintarCli();setTimeout(()=>$('#cliBus')?.focus(),20);return}if(e.target.closest('[data-clicf]')){S.fac.cliBus=false;pintarCli()}});
+   <div class="cli-a"><button type="button" class="btn sm" data-clieditar>Editar</button><button type="button" class="btn sm" data-clicambia>Cambiar</button><button type="button" class="x" data-cliquitar aria-label="Quitar cliente">✕</button></div></div>`;return}
+ if(!S.fac.cliBus){B.innerHTML=`<button type="button" class="clibtn" data-clibus>👤 ${modoSim()?'Sin cliente':'Consumidor final'} · <b>Agregar cliente</b></button>`;return}
+ B.innerHTML=`<div class="climod"><div class="climbx"><h3>Cliente de esta venta</h3><p class="hint" style="margin:0">Buscá un cliente guardado o agregá uno nuevo con nombre, cédula y teléfono.</p><div class="cfbus"><div class="fqwrap"><input id="cliBus" class="search" style="width:100%" type="search" placeholder="Buscar cliente por nombre, cédula o teléfono…" autocomplete="off"><div id="cliBusRes" class="fqres"></div></div><div class="cfbt"><button type="button" class="btn sm pri" data-clinuevo>+ Nuevo cliente</button><button type="button" class="btn sm" data-clicf>${modoSim()?'Sin cliente':'Consumidor final'}</button></div></div></div></div>`}
+document.addEventListener('click',e=>{if(!S.fac)return;if(e.target.closest('[data-clicambia]')){S.fac.cliBus=true;e.target.closest('.clisel').querySelector('[data-cliquitar]')?.click();return}if(e.target.classList.contains('climod')){S.fac.cliBus=false;pintarCli();return}if(e.target.closest('[data-clibus]')){S.fac.cliBus=true;pintarCli();setTimeout(()=>$('#cliBus')?.focus(),20);return}if(e.target.closest('[data-clicf]')){S.fac.cliBus=false;pintarCli()}});
 function buscarClientes(q){const t=normal(q.trim());if(!t)return [];return [...S.clientes.values()].filter(c=>[c.nombre,c.cedula,c.ruc,c.telefono,c.empresa].some(x=>normal(x).includes(t))).slice(0,6)}
 function pintarCliRes(){const R=$('#cliBusRes');if(!R)return;const q=$('#cliBus').value,l=buscarClientes(q);
  R.innerHTML=!q.trim()?'':l.length?`<div class="card res">${l.map((c,i)=>`<button type="button" class="ri ${i===0?'pri1':''}" data-clipick="${esc(c.id)}"><span class="rn"><b>${marcar(cliNombre(c),q)}</b><small>${[c.cedula&&'Cédula '+marcar(c.cedula,q),c.ruc&&'RUC '+marcar(c.ruc,q),c.telefono&&'Tel. '+marcar(c.telefono,q)].filter(Boolean).join(' · ')}</small></span><span class="rx">${+c.compras||0} compra${+c.compras===1?'':'s'}</span></button>`).join('')}</div>`
@@ -1301,9 +1335,13 @@ const garTxt=()=>{const L=itemsFac().map(i=>({...i,g:garDe(i)})).filter(i=>i.g);
  return L.map(i=>{const p=getProd(i.id);return (p?p.codigo:'')+': '+i.g}).join(' · ')};
 
 /* ---- 5. cobro ---- */
+function fcBar(t){const F=S.fac,set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('fcTot',fmt(t.total));set('fcTot2',fmt(t.total));set('fcUsd',fmtUsd(t.total/tasa()));set('fcUsd2',fmtUsd(t.total/tasa()));
+ set('fcCli',(modoSim()?'TOTAL DE LA COTIZACIÓN · ':'TOTAL A COBRAR · ')+(cliListo()?F.cli.nombre.trim():(modoSim()?'Sin cliente':'Consumidor final')));const g=document.querySelector('[data-fcgo]');if(g)g.disabled=!t.L.some(l=>l.tipo!=='regalia')}
+function fcPaso(n){const F=S.fac;if(!F)return;if(n===2&&!itemsFac().some(i=>i.tipo!=='regalia'))return toast('Agregá al menos un artículo.');F.paso2=n===2;$('#fcWrap')?.classList.toggle('p2',F.paso2);scrollTo({top:0});pintarTot();if(n===1&&innerWidth>1000)setTimeout(()=>$('#fQ')?.focus(),30)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-fcgo]'))fcPaso(2);else if(e.target.closest('[data-fcback]'))fcPaso(1)});
 function pintarTot(){const T=$('#fTot');if(!T)return;const t=totales(),F=S.fac;
  const filas=t.L.map(l=>`<div class="tl"><span>${esc(l.p.codigo)} · ${esc(nombreProd(l.p))}${l.cant>1?' x'+l.cant:''}${l.tipo==='regalia'?' <i class="chip regalia">Regalía</i>':''}</span><b>${fmt(l.total)}</b></div>`).join('');
- const nA=t.L.reduce((a,l)=>a+l.cant,0),cE=$('#fCount');if(cE)cE.textContent=nA+' artículo'+(nA===1?'':'s');
+ const nA=t.L.reduce((a,l)=>a+l.cant,0),cE=$('#fCount');if(cE)cE.textContent=nA+' artículo'+(nA===1?'':'s')+' · Total';fcBar(t);
  T.innerHTML=`${filas?'':'<p class="hint">Todavía no hay artículos.</p>'}
   ${t.regCosto?`<div class="tl mut"><span>Costo de regalías (va a gasto)</span><span>${fmt(t.regCosto)}</span></div>`:''}
 `;
@@ -1369,7 +1407,7 @@ function validarFac(){const F=S.fac,t=totales(),c=clienteFac(),sim=modoSim();
  if(t.otros>t.total+0.009)return 'Transferencia, extrafinanciamiento y crédito no pueden pasar del total (el cambio solo se da en efectivo).';
  if(t.falta>0)return 'Falta por pagar '+fmt(t.falta)+(t.ex&&t.prima>0?' (la prima: agregá efectivo o transferencia).':'.');return null}
 function pintarFin(t){const B=$('#fFin');if(!B)return;const err=S.fac.principal?validarFac():null;
- B.innerHTML=S.fac.principal?`${err?`<p class="hint" style="margin:14px 0 0">${esc(err)}</p>`:''}<button type="button" class="btn pri big" id="btnFacturar" ${err?'disabled':''}>${modoSim()?(S.fac.cotId?'Guardar cambios de la cotización':'Guardar cotización')+' '+fmt(t.total):'Facturar '+fmt(t.total)}<kbd>F9</kbd></button>`:''}
+ B.innerHTML=S.fac.principal?`${err?`<p class="hint" style="margin:14px 0 0">${esc(err)}</p>`:''}<button type="button" class="btn pri big" id="btnFacturar" ${err?'disabled':''}>${modoSim()?(S.fac.cotId?'Guardar cambios de la cotización':'Guardar cotización')+' '+fmt(t.total):'Confirmar y facturar '+fmt(t.total)}<kbd>F9</kbd></button>`:''}
 
 /* ---- arma el registro de la venta (sirve para facturar y para simular) ---- */
 function armarVenta(t,c){const items=t.L.map(l=>({marca:l.p.marca||'',productoId:l.p._srv?'':l.p.id,...(l.p._srv?{servicio:true}:{}),codigo:l.p.codigo,descripcion:nombreProd(l.p),detalle:descProd(l.p),categoria:catN(l.p),parte:l.p.parte||'',barra:l.p.barra||'',rol:l.rol,tipo:l.tipo,garantia:garDe(l),cantidad:l.cant,precioUnit:l.pu,costoUnit:l.cu,total:l.total,costo:l.costo}));
@@ -1461,13 +1499,13 @@ const telNeg=()=>(S.config?.telefono||'').trim();
 function htmlFactura(v){const h0=htmlFactura0(v),m=msgFac();return m?h0.replace(/<\/div>\s*$/,'')+`<p class="factmsg">${esc(m)}</p></div>`:h0}
 function htmlFactura0(v){v=vFac(v);const c=v.cliente||{},cfg=cfgSuc(v);
  return `<div class="fact ${v.sim?'sim':''}">${v.sim?'<div class="simban">COTIZACIÓN · no es una factura</div>':''}${v.estado==='anulada'?`<div class="simban">FACTURA ANULADA · ${esc(fechaHora(v.anulada?.ts))} · ${esc(v.anulada?.por||'')} · ${esc(v.anulada?.motivo||'')}</div>`:''}<div class="fact-h"><div class="fact-n"><img src="${esc(logoSrc())}" alt=""><div><b>${esc(nombreNeg())}</b>${cfg.ruc?`<small>RUC: ${esc(cfg.ruc)}</small>`:''}${cfg.direccion?`<small>${esc(cfg.direccion)}</small>`:''}${telNeg()?`<small>Tel. ${esc(telNeg())}</small>`:''}</div></div>
-  <div class="fact-num"><small>${v.sim?'Documento':'Factura'}</small><b>${esc(v.numero)}</b><small>${esc(fechaHora(v.ts))}</small><small>Vendedor: ${esc(v.porUsuario)}</small></div></div>
+  <div class="fact-num"><small>${v.sim?'Documento':'Factura'}</small><b>${esc(v.numero)}</b><small>${esc(fechaHora(v.ts))}</small><small>Vendedor: ${esc(String(v.porUsuario||'').toUpperCase())}</small></div></div>
   <div class="fact-c"><small>Cliente</small><b>${esc(c.nombre||(v.sim?'—':'Consumidor final'))}</b>${c.cedula?`<span>Cédula: ${esc(c.cedula)}</span>`:''}${c.ruc?`<span>RUC: ${esc(c.ruc)}</span>`:''}${c.telefono?`<span>Teléfono: ${esc(c.telefono)}</span>`:''}${c.empresa?`<span>Empresa: ${esc(c.empresa)}</span>`:''}</div>
   <table class="tbl"><thead><tr><th>Código</th><th>Descripción</th><th class="n">Cant.</th><th class="n">P. unit.</th><th class="n">Total</th></tr></thead><tbody>
   ${v.items.map(x=>`<tr><td><b class="cod">${esc(x.codigo)}</b></td><td><b>${esc(x.descripcion)}</b>${x.tipo==='regalia'?' <i class="chip regalia">Regalía</i>':''}<small class="usd">${esc(x.detalle)}</small>${x.garantia?`<small class="usd">Garantía: ${esc(x.garantia)}</small>`:''}</td><td class="n">${x.cantidad}</td><td class="n">${fmt(x.precioUnit)}</td><td class="n">${fmt(x.total)}</td></tr>`).join('')}</tbody></table>
   <div class="fact-t"><div><small>Garantía</small><b>${esc(v.garantia||'—')}</b><small style="margin-top:8px">Forma de pago</small>${v.pagos.map(p=>`<span>${esc(pagoLbl(p))}: ${p.moneda==='USD'?fmtUsd(p.monto)+' ('+fmt(p.montoC)+')':fmt(p.monto)}${p.recibido?' · Recibido '+fmt(p.recibido)+' · Cambio '+fmt(r2(p.recibido-p.monto)):''}${p.referencia?' · Ref. '+esc(p.referencia):''}</span>`).join('')}</div>
   <div class="fact-tot">${v.descuento||v.comisionBanco?`<div><span>Subtotal</span><span>${fmt(v.subtotal)}</span></div>`:''}${v.descuento?`<div><span>Descuento${v.descuento.tipo==='porcentaje'?' ('+v.descuento.valor+'%)':''}${v.descuento.articulo?' · '+esc(v.descuento.articulo):''}</span><span>− ${fmt(v.descuento.monto)}</span></div>`:''}${v.extra&&v.extra.comision?`<div><span>Comisión ${esc(v.extra.banco)}</span><span>+ ${fmt(v.extra.comision)}</span></div>`:''}${(v.tarjetas||[]).filter(x=>x.recargo).map(x=>`<div><span>Recargo tarjeta ${esc(x.banco)} (${x.pct}%)</span><span>+ ${fmt(x.recargo)}</span></div>`).join('')}<div><span>Total</span><b>${fmt(v.total)}</b></div><div><span>En dólares</span><span>${fmtUsd(v.totalUsd)}</span></div>${v.sim?'':`<div><span>Pagado</span><span>${fmt(v.pagado)}</span></div>`}${v.cambio?`<div><span>Cambio</span><span>${fmt(v.cambio)}</span></div>`:''}${v.credito?`<div><span>Al crédito</span><span>${fmt(v.credito)}</span></div>`:''}<small>Tasa: 1 US$ = C$ ${v.tasa}</small></div></div>${planFacHTML(v)}</div>`}
-function mostrarFactura(v,ver){openModal(`<div class="mh"><h2>${v.sim?'Cotización '+esc(v.numero):'Factura '+esc(v.numero)}</h2><button class="btn sm" data-close>Cerrar</button></div>${htmlFactura(v)}
+function mostrarFactura(v,ver){openModal(`<div class="mh"><h2>${v.sim?'Cotización '+esc(v.numero):(ver?'':'✅ ¡Venta realizada! ')+'Factura '+esc(v.numero)}</h2><button class="btn sm" data-close>Cerrar</button></div>${htmlFactura(v)}
   <div class="acts" style="margin-top:16px">${impOpts('factura','facpdf')}<button class="btn pri" data-close>${ver?'Listo':v.sim?'Listo':'Nueva factura'}</button></div>`,m=>{m.querySelector('.panel').classList.add('wide')})}
 async function pdfFactura(v){v=vFac(v);let dl=null;try{dl=S.local||S.fbOn?null:await window.claude.use('downloads')}catch(e){}
  if(!dl)dl={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
@@ -1477,7 +1515,7 @@ async function pdfFactura(v){v=vFac(v);let dl=null;try{dl=S.local||S.fbOn?null:a
   doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(24,33,58);doc.text(nombreNeg(),x,48);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(102,112,138);
   let y=62;if(cfg.ruc){doc.text('RUC: '+cfg.ruc,x,y);y+=12}if(cfg.direccion){doc.text(doc.splitTextToSize(cfg.direccion,230),x,y)}
   doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(v.sim?110:184,v.sim?110:58,v.sim?110:11);doc.text(v.sim?'COTIZACIÓN':'FACTURA',W-40,48,{align:'right'});if(v.estado==='anulada'){doc.setTextColor(214,40,40);doc.setFontSize(13);doc.text('ANULADA',W-40,26,{align:'right'});doc.setFontSize(18)}doc.setFontSize(12);doc.setTextColor(24,33,58);doc.text(v.numero,W-40,64,{align:'right'});
-  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(102,112,138);doc.text(fechaHora(v.ts),W-40,78,{align:'right'});doc.text('Vendedor: '+v.porUsuario,W-40,90,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(102,112,138);doc.text(fechaHora(v.ts),W-40,78,{align:'right'});doc.text('Vendedor: '+String(v.porUsuario||'').toUpperCase(),W-40,90,{align:'right'});
   doc.setDrawColor(184,58,11);doc.setLineWidth(1.5);doc.line(40,104,W-40,104);
   doc.setFontSize(9);doc.setTextColor(102,112,138);doc.text('CLIENTE',40,122);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(24,33,58);doc.text(c.nombre||(v.sim?'—':'Consumidor final'),40,136);
   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text([c.cedula?'Cédula: '+c.cedula:'',c.ruc?'RUC: '+c.ruc:'',c.telefono?'Tel.: '+c.telefono:'',c.empresa?'Empresa: '+c.empresa:''].filter(Boolean).join('    '),40,149);
@@ -1888,7 +1926,7 @@ async function tkPDF(W,copias,nombre){await libs('pdf');const {jsPDF}=window.jsp
   if(!doc)doc=new jsPDF({unit:'mm',format:[W,h],orientation:'portrait'});else doc.addPage([W,h],'portrait');doc.setTextColor(0);tkPintar(doc,W,ops,true)}
  const dl=await bajador();await dl.save({filename:nombre+'.pdf',data:doc.output('blob')})}
 function tkCab(x){const cfg=cfgSuc(x);return [['logo',logoArchivo()],['c',nombreNeg(),11,true],['c',cfg.ruc?'RUC: '+cfg.ruc:'',8],['c',cfg.direccion||'',8],['hr']]}
-function tkFactura(v){v=vFac(v);const c=v.cliente||{},o=[...tkCab(v),...(v.estado==='anulada'?[['c','*** FACTURA ANULADA ***',11,true],['c',(v.anulada?.motivo||''),8]]:[]),['c',v.sim?'COTIZACIÓN':'FACTURA',11,true],['c',v.numero,10,true],['c',fechaHora(v.ts),8],['c','Vendedor: '+v.porUsuario,8],['hr'],
+function tkFactura(v){v=vFac(v);const c=v.cliente||{},o=[...tkCab(v),...(v.estado==='anulada'?[['c','*** FACTURA ANULADA ***',11,true],['c',(v.anulada?.motivo||''),8]]:[]),['c',v.sim?'COTIZACIÓN':'FACTURA',11,true],['c',v.numero,10,true],['c',fechaHora(v.ts),8],['c','Vendedor: '+String(v.porUsuario||'').toUpperCase(),8],['hr'],
   ['l','Cliente: '+(c.nombre||(v.sim?'—':'Consumidor final')),8.5,true],['l',c.cedula?'Cédula: '+c.cedula:'',8],['l',c.ruc?'RUC: '+c.ruc:'',8],['l',c.telefono?'Tel.: '+c.telefono:'',8],['l',c.empresa?'Empresa: '+c.empresa:'',8],['hr']];
  v.items.forEach(i=>{o.push(['l',i.codigo+'  '+i.descripcion+(i.tipo==='regalia'?' (REGALÍA)':''),8.5,true],['l',i.detalle||'',7.5],...(i.garantia?[['l','Garantía: '+i.garantia,7.5]]:[]),['kv',i.cantidad+' x '+fmt(i.precioUnit),fmt(i.total),8.5],['sp',1])});
  o.push(['hr']);if(v.descuento||v.comisionBanco)o.push(['kv','Subtotal',fmt(v.subtotal),8.5]);if(v.descuento)o.push(['kv','Descuento'+(v.descuento.tipo==='porcentaje'?' ('+v.descuento.valor+'%)':'')+(v.descuento.articulo?' · '+v.descuento.articulo:''),'- '+fmt(v.descuento.monto),8.5]);
@@ -3201,7 +3239,7 @@ document.addEventListener('keydown',e=>{
   F8:()=>{if(!ed)return toast('Solo Admin y SuperUser registran ingresos');irA('inventario','inv-ingreso');formArticulo(null,'ingreso')},
   F6:()=>irA('inventario','inv-solicitar'),
   F7:()=>ed?irA('inventario','inv-reporte'):toast('Solo Admin y SuperUser ven el reporte'),
-  F9:()=>{if(esFac()){const b=$('#btnFacturar');if(b&&!b.disabled)confirmarFac();else toast(validarFac()||'Completá la factura');return}irA('facturar','fac-nueva')}};
+  F9:()=>{if(esFac()){if(S.fac&&!S.fac.paso2){fcPaso(2);return}const b=$('#btnFacturar');if(b&&!b.disabled)confirmarFac();else toast(validarFac()||'Completá la factura');return}irA('facturar','fac-nueva')}};
  if(!acc[k])return;e.preventDefault();if(modal&&k!=='F2')closeModal();acc[k]()});
 addEventListener('help',e=>e.preventDefault());
 document.addEventListener('click',e=>{if(e.target.closest('[data-gbus]'))return abrirBusquedaGeneral();if(e.target.closest('[data-atajos]'))return abrirAtajos()});
@@ -3276,7 +3314,7 @@ let espera=setTimeout(()=>{if(!S.ready){S.err='No se pudo conectar. Revisá tu i
  db.doc('config/sucursales').onSnapshot(d=>{const x=(d&&(typeof d.data==='function'?d.data():d.data))||{};const L=Array.isArray(x.lista)&&x.lista.length?x.lista:[{id:'s1',nombre:'Sucursal 1'}];const ant=S.sucs.map(z=>z.id).join();S.sucs=L;const pri=!S.sucsOk;S.sucsOk=true;bancosSubs();logosSubs();if(pri||ant!==L.map(z=>z.id).join()){S.productos=proyectar(S.prodRaw);render()}else if($('#view')){pintarSucB();if(S.sub==='cfg-sucursales'&&!document.activeElement?.closest('#sucF'))renderVista()}},()=>{S.sucsOk=true;render()});
  db.collection('traslados').orderBy('ts','desc').limit(80).onSnapshot(s=>{S.traslados=s.docs.map(d=>({id:d.id,...val(d)}));S.productos=proyectar(S.prodRaw);if(S.sub==='inv-lista'&&$('#invT'))pintarTabla();if(S.sub==='inv-traslados')pintarTr();if($('#nav')&&yo())renderNav()},()=>{});
  db.doc('config/bancosImg').onSnapshot(d=>{const x=(d&&(typeof d.data==='function'?d.data():d.data))||{};S.bancosImg=x.data?x:null;if(S.vista==='bancos')renderVista()},()=>{});
- db.doc('config/logo').onSnapshot(d=>{const x=(d&&(typeof d.data==='function'?d.data():d.data))||{};S.logo=x.data?x:null;if(S.sub==='cfg-negocio'&&!document.activeElement?.matches('#negNom,#negRuc,#negDir,#negTel,#negMsg'))renderVista()},()=>{});
+ db.doc('config/logo').onSnapshot(d=>{const x=(d&&(typeof d.data==='function'?d.data():d.data))||{};S.logo=x.data?x:null;if(S.sub==='cfg-negocio'&&!document.activeElement?.matches('#negNom,#negRuc,#negDir,#negTel,#negMail,#negMsg'))renderVista()},()=>{});
  setTimeout(()=>{libs('pdf').catch(()=>{})},1500);
  rstSnap(db);provSnap(db);comSnap(db);
  db.collection('movimientos').orderBy('ts','desc').limit(40).onSnapshot(s=>{S.movs=s.docs.map(d=>({id:d.id,...val(d)}));if(S.sub==='inv-ingreso')pintarUltIng()},()=>{});
